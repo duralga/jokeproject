@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/styles.css"> 
+</head>
+<body>
+    <header>
+        <h1>Генератор Случайных Шуток 🤣</h1>
+    </header>
+
+    <main>
+        <% if (error) { %>
+            <div class="error-box">
+                <h2>Ой, что-то пошло не так!</h2>
+                <p><%= error %></p>
+                <p>Попробуйте обновить страницу.</p>
+            </div>
+        <% } else if (joke) { %>
+            <div class="joke-box">
+                <h2>Ваша шутка:</h2>
+                
+                <% if (joke.type === 'twopart') { %>
+                    <p class="setup"><%= joke.setup %></p>
+                    <p class="delivery">...<%= joke.delivery %></p>
+                <% } else { %>
+                    <p class="single-joke"><%= joke.joke %></p>
+                <% } %>
+            </div>
+        <% } %>
+
+        <a href="/" class="button">Получить новую шутку!</a>
+    </main>
+
+    <footer>
+        <p>Проект создан с использованием Express, Axios и JokeAPI.</p>
+    </footer>
+</body>
+</html>
