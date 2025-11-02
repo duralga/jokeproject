@@ -4,38 +4,67 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><%= title %></title>
-    <link rel="stylesheet" href="/css/styles.css"> 
+    <link rel="stylesheet" href="/css/styles.css">
+    <meta name="description" content="Генератор случайных шуток - получайте новые шутки каждый раз из JokeAPI!">
 </head>
 <body>
-    <header>
-        <h1>Генератор Случайных Шуток 🤣</h1>
-    </header>
+    <div class="container">
+        <header>
+            <h1>🎭 Генератор Случайных Шуток</h1>
+            <p class="subtitle">Новая шутка при каждом обновлении из JokeAPI!</p>
+        </header>
 
-    <main>
-        <% if (error) { %>
-            <div class="error-box">
-                <h2>Ой, что-то пошло не так!</h2>
-                <p><%= error %></p>
-                <p>Попробуйте обновить страницу.</p>
+        <main>
+            <% if (error) { %>
+                <div class="error-box">
+                    <h2>⚠️ Ой, что-то пошло не так!</h2>
+                    <p><%= error %></p>
+                    <p>Попробуйте обновить страницу или вернуться позже.</p>
+                </div>
+            <% } else if (joke) { %>
+                <div class="joke-box">
+                    <div class="joke-header">
+                        <h2>Ваша шутка:</h2>
+                        <div class="joke-meta">
+                            <span class="category-badge">#<%= joke.category %></span>
+                            <span class="joke-id">ID: <%= joke.id %></span>
+                        </div>
+                    </div>
+                    
+                    <% if (joke.type === 'twopart') { %>
+                        <div class="joke-content">
+                            <p class="setup"><%= joke.setup %></p>
+                            <p class="delivery">🎉 <%= joke.delivery %></p>
+                        </div>
+                    <% } else { %>
+                        <div class="joke-content">
+                            <p class="single-joke">😂 <%= joke.joke %></p>
+                        </div>
+                    <% } %>
+                    
+                    <div class="api-status success">
+                        ✅ Шутка загружена из JokeAPI в реальном времени
+                    </div>
+                </div>
+            <% } %>
+
+            <div class="actions">
+                <a href="/" class="button">🎲 Получить новую шутку!</a>
             </div>
-        <% } else if (joke) { %>
-            <div class="joke-box">
-                <h2>Ваша шутка:</h2>
-                
-                <% if (joke.type === 'twopart') { %>
-                    <p class="setup"><%= joke.setup %></p>
-                    <p class="delivery">...<%= joke.delivery %></p>
-                <% } else { %>
-                    <p class="single-joke"><%= joke.joke %></p>
-                <% } %>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <p>✨ Проект создан с использованием <strong>Express.js</strong>, <strong>EJS</strong> и <strong>JokeAPI</strong></p>
+                <p class="tech-stack">
+                    <span class="tech">Node.js</span> • 
+                    <span class="tech">Express</span> • 
+                    <span class="tech">EJS</span> • 
+                    <span class="tech">Axios</span> • 
+                    <span class="tech">REST API</span>
+                </p>
             </div>
-        <% } %>
-
-        <a href="/" class="button">Получить новую шутку!</a>
-    </main>
-
-    <footer>
-        <p>Проект создан с использованием Express, Axios и JokeAPI.</p>
-    </footer>
+        </footer>
+    </div>
 </body>
 </html>

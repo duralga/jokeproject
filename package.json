@@ -1,23 +1,28 @@
 {
-  "name": "jokeproject",
+  "name": "random-joke-generator",
   "version": "1.0.0",
-  "description": "",
+  "description": "Генератор случайных шуток на Express.js",
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node index.js",
-    "dev": "nodemon index.js"
+    "dev": "nodemon index.js",
+    "test": "echo \"No tests specified\" && exit 0"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "express",
+    "jokes",
+    "api",
+    "nodejs"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
   "dependencies": {
     "axios": "^1.6.2",
     "ejs": "^3.1.9",
     "express": "^4.18.2"
   },
-  "devDependencies": {
-    "nodemon": "^3.0.1"
+    "devDependencies": {
+      "nodemon": "^3.0.1"
+    }
   }
-}

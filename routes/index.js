@@ -1,11 +1,10 @@
-// routes/index.js
-
 import express from "express";
 import { getJokePage } from "../controllers/jokeController.js";
 
-const router = express.Router();
+// Создаем роутер
+const indexRouter = express.Router();
 
-// При запросе на главную страницу (/) вызываем функцию getJokePage
-router.get("/", getJokePage);
+// Главная страница
+indexRouter.get("/", getJokePage);
 
-export default router;
+export default indexRouter;
